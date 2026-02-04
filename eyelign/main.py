@@ -1,3 +1,12 @@
+import warnings
+
+# Dependencies generate this warning, not us, but no point in printing the warning
+warnings.filterwarnings(
+    "ignore",
+    message="pkg_resources is deprecated as an API.*",
+    category=UserWarning,
+)
+
 import logging
 
 import click
