@@ -1,7 +1,7 @@
-FROM python:3.10-slim-bullseye
+FROM python:3.14-slim-trixie
 
-RUN apt-get -y update
-RUN apt-get install -y --fix-missing \
+RUN apt-get -y update \
+    && apt-get install -y --fix-missing \
     build-essential \
     cmake \
     gfortran \
@@ -10,7 +10,8 @@ RUN apt-get install -y --fix-missing \
     curl \
     graphicsmagick \
     libgraphicsmagick1-dev \
-    libatlas-base-dev \
+    libopenblas-dev \
+    libblas-dev \
     libavcodec-dev \
     libavformat-dev \
     libgtk2.0-dev \
@@ -20,15 +21,17 @@ RUN apt-get install -y --fix-missing \
     pkg-config \
     python3-dev \
     python3-numpy \
-    software-properties-common \
     zip \
     && apt-get clean && rm -rf /tmp/* /var/tmp/*
 
+ENV SETUPTOOLS_USE_DISTUTILS=local
+RUN python3 -m pip install --upgrade pip 'setuptools<81' wheel
+
 RUN cd ~ && \
     mkdir -p dlib && \
-    git clone -b 'v19.9' --single-branch https://github.com/davisking/dlib.git dlib/ && \
+    git clone -b 'v19.24.9' --single-branch https://github.com/davisking/dlib.git dlib/ && \
     cd  dlib/ && \
-    python3 setup.py install --yes USE_AVX_INSTRUCTIONS
+    python3 setup.py install
 
 WORKDIR /app
 
